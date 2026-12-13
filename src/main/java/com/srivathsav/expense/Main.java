@@ -6,14 +6,15 @@ import com.srivathsav.expense.service.ExpenseService;
 import com.srivathsav.expense.service.NotificationService;
 import com.srivathsav.expense.service.SmsNotificationService;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
 public class Main {
-    public static void main() {
+    public static void main(String[] args) {
         NotificationService notificationService=new SmsNotificationService();
         ExpenseService expenseService=new ExpenseService(notificationService);
 
-        Expense expense = new Expense(1, "Lunch", 15, "Food", "2026-12-12");
+        Expense expense = new Expense(1, "Lunch", new BigDecimal("15.50"), "Food", LocalDate.of(2026, 12, 12));
         expenseService.addExpense(expense);
         System.out.println("Expenses recorded: "+ expenseService.getAll().size());
 
